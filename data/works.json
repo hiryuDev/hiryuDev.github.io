@@ -194,18 +194,27 @@
     "title": "1週間ゲームUnity",
     "subtitle": "",
     "genre": "",
-    "stage": "",
-    "platforms": [],
+    "stage": "ゲームジャム作品",
+    "platforms": [
+      "unityroom"
+    ],
     "playUrl": "",
     "thumbnail": "",
     "summary": "",
-    "period": "",
-    "team": "",
+    "period": "2026.12～2026.12 (1週間)",
+    "team": "チーム制作(プログラマ2 , プランナー1)",
     "role": "",
-    "platform": "",
-    "languages": [],
-    "tech": [],
-    "tools": [],
+    "platform": "Unity",
+    "languages": [
+      "UnityC#"
+    ],
+    "tech": [
+      "Unity"
+    ],
+    "tools": [
+      "Visual Studio",
+      "Git"
+    ],
     "ai": {
       "none": false,
       "uses": []
