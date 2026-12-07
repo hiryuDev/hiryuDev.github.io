@@ -179,6 +179,16 @@ admin.html の「プロフィール・スキル・連絡先」から編集でき
       <div class="tabs" id="workTabs" role="group" aria-label="分類で切り替える" hidden></div>
       <div class="filter" id="workFilter" role="group" aria-label="状態・使用技術で絞り込む" hidden></div>
       <ol class="entries" id="workList" aria-live="polite"></ol>
+
+      <!-- 小さくまとめて表示する作品（船長室で「その他の作品にまとめる」にチェックしたもの） -->
+      <details class="minor" id="minorWorks" hidden>
+        <summary class="minor__summary">
+          <span class="minor__title" data-bind="texts.minorWorks.title">その他の作品</span>
+          <span class="minor__count" id="minorCount"></span>
+        </summary>
+        <p class="minor__note" data-bind="texts.minorWorks.note">AIを主体に短期間で作った作品などです。</p>
+        <ul class="minor__list" id="minorList"></ul>
+      </details>
       <p class="no-match" id="worksNoMatch" hidden>この条件に当てはまる作品はありません。「すべて」を押すと全作品に戻ります。</p>
 
       <div class="empty" id="worksEmpty" hidden>

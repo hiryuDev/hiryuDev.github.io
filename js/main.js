@@ -183,10 +183,12 @@
 
   function workUrl(w) { return `work.html?id=${encodeURIComponent(w.id)}`; }
 
-  function renderWorks(works) {
+  function renderWorks(allWorks) {
     const list = $('workList');
     list.replaceChildren();
-    if (!works.length) { $('worksEmpty').hidden = false; return; }
+    if (!allWorks.length) { $('worksEmpty').hidden = false; return; }
+    const works = allWorks.filter((w) => !w.minor);
+    renderMinor(allWorks.filter((w) => w.minor));
 
     works.forEach((w) => {
       const thumb = safeUrl(w.thumbnail);
@@ -219,8 +221,24 @@
       list.append(li);
     });
 
-    buildTabs(works);
-    buildFilter(works);
+    buildTabs(allWorks);
+    buildFilter(allWorks);
+  }
+
+  // 「その他の作品」：1行ずつの小さな一覧
+  function renderMinor(minor) {
+    if (!minor.length) return;
+    $('minorWorks').hidden = false;
+    $('minorCount').textContent = `${minor.length}件`;
+    $('minorList').replaceChildren(...minor.map((w) => {
+      const ai = aiInfo(w);
+      const meta = [w.genre, ...platformsOf(w).map((p) => p.label)].filter(Boolean).join(' ／ ');
+      return h('li', { class: 'minor__item', 'data-tags': JSON.stringify(workTags(w)), 'data-platforms': JSON.stringify(platformsOf(w).map((p) => p.id)) },
+        h('a', { class: 'minor__name', href: workUrl(w), text: w.title || w.id }),
+        meta ? h('span', { class: 'minor__meta', text: meta }) : null,
+        ai && !ai.none ? h('span', { class: 'minor__ai', text: 'AI使用' }) : null,
+        safeUrl(w.playUrl) ? h('a', { class: 'minor__play', href: safeUrl(w.playUrl), target: '_blank', rel: 'noopener', text: '遊ぶ' }) : null);
+    }));
   }
 
   // 一覧に出すAI使用の表示
@@ -241,14 +259,19 @@
   /* 一覧の絞り込み：分類タブ × 状態・技術ボタン（両方に当てはまる作品だけ出す） */
   const filterState = { platform: null, tag: null };
   function applyFilter() {
-    let shown = 0;
-    document.querySelectorAll('#workList .entry').forEach((li) => {
+    let shown = 0, minorShown = 0;
+    document.querySelectorAll('#workList .entry, #minorList .minor__item').forEach((li) => {
       const okP = !filterState.platform || JSON.parse(li.dataset.platforms).includes(filterState.platform);
       const okT = !filterState.tag || JSON.parse(li.dataset.tags).includes(filterState.tag);
       li.hidden = !(okP && okT);
-      if (!li.hidden) shown += 1;
+      if (!li.hidden) { shown += 1; if (li.classList.contains('minor__item')) minorShown += 1; }
     });
     $('worksNoMatch').hidden = shown > 0;
+    const minor = $('minorWorks');
+    if ($('minorList').children.length) {
+      minor.hidden = minorShown === 0;
+      $('minorCount').textContent = `${minorShown}件`;
+    }
   }
 
   function buildTabs(works) {

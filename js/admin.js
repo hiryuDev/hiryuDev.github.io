@@ -25,6 +25,7 @@
       help: 'URLに使われます（work.html?id=○○）。半角英小文字・数字・ハイフンのみ。あとから変えるとURLも変わります。' },
     { key: 'published', label: 'サイトに公開する', type: 'checkbox', default: true },
     { key: 'featured', label: '注目作品として★を付ける', type: 'checkbox' },
+    { key: 'minor', label: '「その他の作品」にまとめて小さく表示する（AI主体の作品など）', type: 'checkbox' },
     { key: 'title', label: 'タイトル', type: 'text', required: true },
     { key: 'subtitle', label: 'サブタイトル・キャッチコピー', type: 'text' },
     { key: 'genre', label: 'ジャンル', type: 'text', placeholder: '3Dアクション / タワーディフェンス など' },
@@ -149,6 +150,10 @@
         { key: 'contact', label: '連絡先のページ', type: 'group', fields: [
           { key: 'title', label: '見出し', type: 'text', default: 'お問い合わせ' },
           { key: 'plain', label: '小さい補足', type: 'text', default: 'ご連絡はこちら' } ] },
+      ] },
+      { key: 'minorWorks', label: '「その他の作品」（小さく表示する作品のまとめ）', type: 'group', fields: [
+        { key: 'title', label: '見出し', type: 'text', default: 'その他の作品' },
+        { key: 'note', label: '説明（任意）', type: 'text', default: 'AIを主体に短期間で作った作品などです。' },
       ] },
       { key: 'worksEmpty', label: '作品が0件のときの文', type: 'group', fields: [
         { key: 'title', label: '見出し', type: 'text', default: '現在、掲載できる作品はありません' },
@@ -402,7 +407,8 @@
           h('strong', { text: w.title || '（無題）' }),
           h('span', { class: 'work-row__id', text: w.id || 'ID未設定' }),
           h('span', { class: `badge ${pub ? 'badge--pub' : 'badge--draft'}`, text: pub ? '公開' : '非公開' }),
-          w.featured ? h('span', { class: 'badge', text: '★注目' }) : null),
+          w.featured ? h('span', { class: 'badge', text: '★注目' }) : null,
+          w.minor ? h('span', { class: 'badge badge--draft', text: '小さく表示' }) : null),
         h('div', { class: 'work-row__actions' },
           h('button', { class: 'btn btn--small', type: 'button', text: '編集', onclick: () => openEditor(i) }),
           h('button', { class: 'btn btn--small', type: 'button', text: pub ? '非公開にする' : '公開する', onclick: () => { w.published = !pub; markWorks(); } }),

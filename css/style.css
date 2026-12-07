@@ -566,6 +566,25 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
 .tab[aria-pressed="true"] { color: var(--parchment); background: var(--leather), linear-gradient(180deg, #8f1626, #5e0c17); border-color: var(--crimson-deep); }
 .tab__count { font-family: var(--f-body); font-weight: 400; font-size: 12px; min-width: 1.6em; padding: 0 5px; text-align: center; border-radius: 99px; background: rgba(91, 62, 37, .15); }
 .tab[aria-pressed="true"] .tab__count { background: rgba(255, 248, 225, .2); }
+/* その他の作品：折りたたみの小さな一覧 */
+.minor { margin-top: clamp(36px, 5vw, 52px); border-top: 1px solid rgba(91, 62, 37, .35); padding-top: 14px; }
+.minor__summary { display: flex; align-items: baseline; gap: 10px; cursor: pointer; list-style: none; color: var(--ink-soft); }
+.minor__summary::-webkit-details-marker { display: none; }
+.minor__summary::before { content: "▸"; font-size: 13px; transition: transform .2s; }
+.minor[open] .minor__summary::before { transform: rotate(90deg); }
+.minor__summary:hover .minor__title { color: var(--rubric); }
+.minor__title { font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: .04em; }
+.minor__count { font-size: 13px; }
+.minor__note { font-size: 13.5px; color: var(--ink-soft); margin: 6px 0 4px; }
+.minor__note:empty { display: none; }
+.minor__list { list-style: none; margin: 6px 0 0; padding: 0; }
+.minor__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 7px 0; border-bottom: 1px dashed rgba(91, 62, 37, .3); font-size: 15px; }
+.minor__name { font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(91, 62, 37, .4); }
+.minor__name:hover { color: var(--rubric); border-bottom-color: var(--rubric); }
+.minor__meta { font-size: 13px; color: var(--ink-soft); }
+.minor__ai { font-size: 11.5px; padding: 0 7px; border: 1px solid rgba(142, 27, 27, .5); border-radius: 2px; color: var(--rubric); }
+.minor__play { margin-left: auto; font-size: 13.5px; color: var(--rubric); }
+
 .no-match { text-align: center; color: var(--ink-soft); padding: 20px 0; }
 
 /* 作品ごとの分類ラベル */

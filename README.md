@@ -98,6 +98,7 @@ favicon.svg       タブのアイコン
     "id": "machine-buster",
     "published": true,
     "featured": true,
+    "minor": false,
     "title": "作品タイトル",
     "subtitle": "サブタイトル",
     "genre": "3Dアクション",
@@ -143,6 +144,7 @@ favicon.svg       タブのアイコン
 ```
 
 - 空の項目はページに出ません。必要な項目だけ埋めればOKです。
+- `minor` を `true` にすると、一覧の下の「その他の作品」（折りたたみ）に1行で小さく表示されます。AI主体の小品などに。
 - `stage` は作品の状態（完成・開発中・プロトタイプ・技術デモなど）。スタンプのように表示され、絞り込みにも使われます。
 - `platforms` は作品一覧のタブの分類（`switch` / `unityroom` / `directx`、複数可）。`playUrl` を入れると「unityroomで遊ぶ」ボタンが出ます。分類を増やすときは `js/common.js` と `js/admin.js` の `PLATFORMS` に1行ずつ足します。
 - `ai` は AI の使用表示です。`uses` に書くと一覧に「AI使用」、AIを使っていないなら `"none": true` で「AI不使用」と出ます。両方空ならタグは出ません。
