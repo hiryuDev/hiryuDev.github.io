@@ -406,16 +406,7 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
 .isle--2 { left: 37.5%; top: 36%; }
 .isle--3 { left: 65%;  top: 65%; }
 .isle--4 { left: 89%;  top: 28%; }
-.chart__route--5, .isle--intern { display: none; }
-.chart--5 .chart__route--4 { display: none; }
-.chart--5 .chart__route--5 { display: inline; }
-.chart--5 .isle--intern { display: block; }
-.chart--5 .isle--1     { left: 9.5%; top: 70%; }
-.chart--5 .isle--2     { left: 30.5%; top: 34%; }
-.chart--5 .isle--intern { left: 50.5%; top: 72%; }
-.chart--5 .isle--3     { left: 70.5%; top: 34%; }
-.chart--5 .isle--4     { left: 90%;  top: 65%; }
-.chart--5 .chart__rose { right: auto; left: 2%; bottom: auto; top: 4%; width: 11%; }
+.chart--rose-top .chart__rose { bottom: auto; top: 5%; }
 .isle a {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   text-decoration: none; color: var(--ink); padding: 6px 10px;
@@ -620,6 +611,17 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
 .seal-link:hover span:last-child { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 /* 空のとき */
+/* 自分について */
+.about { display: grid; gap: clamp(30px, 4vw, 42px); }
+.about__item { max-width: 40em; }
+.about__title {
+  display: flex; align-items: center; gap: 12px;
+  font-size: clamp(20px, 2.8vw, 24px); font-weight: 800; letter-spacing: .04em; color: var(--ink); margin-bottom: 10px;
+}
+.about__title::before { content: ""; width: 9px; height: 9px; flex-shrink: 0; transform: rotate(45deg); background: var(--rubric); box-shadow: 0 0 0 3px rgba(142, 27, 27, .18); }
+.about__lead { font-family: var(--f-display); font-weight: 700; font-size: 18px; color: var(--rubric); margin: -2px 0 10px; word-break: auto-phrase; }
+.about__body { line-height: 2; }
+
 /* インターンシップ：新しい順に縦に並べる */
 .interns { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid rgba(142, 27, 27, .55); display: grid; gap: 34px; }
 .intern { position: relative; }
@@ -830,9 +832,8 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
   .profile { grid-template-columns: 1fr; }
   .tab { padding: 6px 12px 5px; font-size: 14px; }
   .intern__rows > div { grid-template-columns: 1fr; gap: 0; }
-  .chart--5 .isle { position: static; transform: none; }
-  .chart--5 .chart__rose { left: auto; top: auto; width: 50px; right: 50%; transform: translateX(50%); bottom: 12px; }
-  .chart--5 .chart__route--5 { display: none; }
+  .chart__isles .isle { left: auto !important; top: auto !important; }
+  .chart--rose-top .chart__rose { top: auto; bottom: 12px; }
   .portrait { max-width: 220px; margin: 0 auto; }
 
   .entry { grid-template-columns: 1fr; }

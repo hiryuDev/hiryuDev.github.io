@@ -28,6 +28,9 @@
     if ((site.internships || []).some((it) => it && (it.company || it.program))) {
       document.querySelectorAll('[data-section="internship"]').forEach((el) => { el.hidden = false; });
     }
+    if ((site.about || []).some((it) => it && (it.title || it.body))) {
+      document.querySelectorAll('[data-section="about"]').forEach((el) => { el.hidden = false; });
+    }
     revealText();
     window.__siteName = (site.texts && site.texts.brand) || (site.profile && site.profile.name ? `${site.profile.name} ポートフォリオ` : '');
     const list = publishedWorks(works);

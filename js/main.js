@@ -121,7 +121,7 @@
       navLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${en.target.id}`)));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['profile', 'works', 'internship', 'skills', 'contact'].forEach((id) => { const el = $(id); if (el) io.observe(el); });
+  ['profile', 'about', 'works', 'internship', 'skills', 'contact'].forEach((id) => { const el = $(id); if (el) io.observe(el); });
 
   // スクロール量に合わせて小舟が進む
   const ship = $('voyageShip');
@@ -147,7 +147,9 @@
       bindText(document, site);
       renderProfile(site.profile || {});
       renderWorks(publishedWorks(works));
+      renderAbout(site.about || []);
       renderInternships(site.internships || []);
+      layoutChart();
       numberPages();
       renderSkills(site.skills || []);
       renderContact(site.contact || {}, site.links || []);
@@ -157,7 +159,9 @@
     })
     .catch((err) => {
       console.error(err);
+      renderAbout([]);
       renderInternships([]);
+      layoutChart();
       numberPages();
       revealText();
       $('workList').append(h('li', { class: 'empty' },
@@ -326,7 +330,6 @@
     const show = list.length > 0;
     // 1件も無ければ、ページ・目次・案内図の島をまとめて隠す
     document.querySelectorAll('[data-section="internship"]').forEach((el) => { el.hidden = !show; });
-    document.querySelector('.chart').classList.toggle('chart--5', show);
     if (!show) return;
     const ol = $('internList');
     ol.replaceChildren(...list.map((it) => {
@@ -339,6 +342,39 @@
         it.company && it.program ? h('p', { class: 'intern__program', text: it.program }) : null,
         rows.length ? h('dl', { class: 'intern__rows' }, rows.map(([k, v]) => h('div', null, h('dt', { text: k }), h('dd', { class: 'prose', text: v })))) : null);
     }));
+  }
+
+  /* ---------- 自分について（ガクチカ・自己PRなど） ---------- */
+  function renderAbout(items) {
+    const list = items.filter((it) => it && (it.title || it.body));
+    const show = list.length > 0;
+    document.querySelectorAll('[data-section="about"]').forEach((el) => { el.hidden = !show; });
+    if (!show) return;
+    $('aboutList').replaceChildren(...list.map((it) => h('article', { class: 'about__item' },
+      it.title ? h('h3', { class: 'about__title', text: it.title }) : null,
+      it.lead ? h('p', { class: 'about__lead', text: it.lead }) : null,
+      it.body ? h('p', { class: 'about__body prose', text: it.body }) : null)));
+  }
+
+  /* 航海図：見えている島の数に合わせて、島を左右交互に並べて道筋を引く */
+  function layoutChart() {
+    const isles = [...document.querySelectorAll('.chart__isles .isle')].filter((li) => !li.hidden);
+    const n = isles.length;
+    if (n < 2) return;
+    const pts = isles.map((li, i) => {
+      const x = 10 + (80 * i) / (n - 1);
+      const y = i % 2 === 0 ? 70 : 33;
+      li.style.left = `${x}%`; li.style.top = `${y}%`;
+      return [x * 8, y * 3.3 - 8]; // SVG（800×330）の座標。島のアイコンの中心に合わせる
+    });
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < n; i += 1) {
+      const [x0, y0] = pts[i - 1]; const [x1, y1] = pts[i]; const dx = (x1 - x0) / 2;
+      d += ` C${x0 + dx} ${y0} ${x1 - dx} ${y1} ${x1} ${y1}`;
+    }
+    $('chartRoute').setAttribute('d', d);
+    // 羅針盤は右側の空いている方へ
+    document.querySelector('.chart').classList.toggle('chart--rose-top', n % 2 === 1);
   }
 
   /* 見えているページだけで「1 / 5」のように番号を振る */

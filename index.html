@@ -76,6 +76,7 @@
       <nav class="site-nav" id="siteNav" aria-label="ページ内の目次">
         <ul>
           <li><a href="#profile">プロフィール</a></li>
+          <li data-section="about"><a href="#about">自分について</a></li>
           <li><a href="#works">作品</a></li>
           <li data-section="internship"><a href="#internship">インターン</a></li>
           <li><a href="#skills">スキル</a></li>
@@ -112,8 +113,7 @@
           <g class="chart__grid">
             <path d="M0 82H800M0 165H800M0 248H800M160 0V330M320 0V330M480 0V330M640 0V330"/>
           </g>
-          <path class="chart__route chart__route--4" d="M95 230 C170 150 220 120 300 120 S430 230 520 215 S640 110 712 92"/>
-          <path class="chart__route chart__route--5" d="M78 232 C140 150 190 112 245 112 S350 238 405 238 S505 112 565 112 S680 215 718 215"/>
+          <path class="chart__route" id="chartRoute" d="M95 230 C170 150 220 120 300 120 S430 230 520 215 S640 110 712 92"/>
           <g class="chart__waves">
             <path d="M40 70q8-6 16 0t16 0"/><path d="M380 50q8-6 16 0t16 0"/><path d="M600 280q8-6 16 0t16 0"/><path d="M220 290q8-6 16 0t16 0"/>
           </g>
@@ -121,6 +121,7 @@
         <svg class="chart__rose" aria-hidden="true"><use href="images/icons.svg#i-compass"/></svg>
         <ol class="chart__isles">
           <li class="isle isle--1"><a href="#profile"><svg aria-hidden="true"><use href="images/icons.svg#i-quill"/></svg><span class="isle__name" data-bind="texts.chapters.profile.title">プロフィール</span><span class="isle__plain" data-bind="texts.chapters.profile.plain">自己紹介</span></a></li>
+          <li class="isle isle--about" data-section="about"><a href="#about"><svg aria-hidden="true"><use href="images/icons.svg#i-flag"/></svg><span class="isle__name" data-bind="texts.chapters.about.title">自分について</span><span class="isle__plain" data-bind="texts.chapters.about.plain">ガクチカ・自己PR</span></a></li>
           <li class="isle isle--2"><a href="#works"><svg aria-hidden="true"><use href="images/icons.svg#i-chest"/></svg><span class="isle__name" data-bind="texts.chapters.works.title">制作実績</span><span class="isle__plain" data-bind="texts.chapters.works.plain">制作したゲーム・作品</span></a></li>
           <li class="isle isle--intern" data-section="internship"><a href="#internship"><svg aria-hidden="true"><use href="images/icons.svg#i-spyglass"/></svg><span class="isle__name" data-bind="texts.chapters.internship.title">インターンシップ</span><span class="isle__plain" data-bind="texts.chapters.internship.plain">参加した就業体験</span></a></li>
           <li class="isle isle--3"><a href="#skills"><svg aria-hidden="true"><use href="images/icons.svg#i-helm"/></svg><span class="isle__name" data-bind="texts.chapters.skills.title">技術・スキル</span><span class="isle__plain" data-bind="texts.chapters.skills.plain">使用技術・開発環境</span></a></li>
@@ -167,6 +168,19 @@ admin.html の「プロフィール・スキル・連絡先」から編集でき
     </section>
 
     <div class="between" aria-hidden="true"><svg><use href="images/icons.svg#i-anchor"/></svg></div>
+
+    <!-- ===== 自分について：ガクチカ・自己PRなど（1件も無ければ非表示） ===== -->
+    <section class="sheet" id="about" aria-labelledby="aboutTitle" data-section="about">
+      <div class="sheet__runner"><span data-bind="texts.brand">ゲーム開発ポートフォリオ</span><span class="sheet__no"></span></div>
+      <h2 class="sheet__title" id="aboutTitle">
+        <span class="sheet__title-theme" data-bind="texts.chapters.about.title">自分について</span>
+        <span class="sheet__title-plain" data-bind="texts.chapters.about.plain">ガクチカ・自己PR</span>
+      </h2>
+      <div class="about" id="aboutList"></div>
+      <div class="sheet__folio" aria-hidden="true"></div>
+    </section>
+
+    <div class="between" aria-hidden="true" data-section="about"><svg><use href="images/icons.svg#i-anchor"/></svg></div>
 
     <!-- ===== 弐：作品 ===== -->
     <section class="sheet sheet--works" id="works" aria-labelledby="worksTitle">

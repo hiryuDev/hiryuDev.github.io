@@ -91,6 +91,14 @@
       { key: 'bio', label: '自己紹介', type: 'textarea', rows: 6 },
       { key: 'likes', label: '好きなもの・興味（1行に1つ）', type: 'lines', rows: 4 },
     ] },
+    { key: 'about', label: '自分について（ガクチカ・自己PRなど）', type: 'objects', addLabel: '項目を追加',
+      help: '上から順に表示されます。見出しは候補から選ぶか自由に入力できます。1件も無ければページごと表示されません。',
+      fields: [
+        { key: 'title', label: '見出し', type: 'text', placeholder: '学生時代に力を入れたこと',
+          options: ['学生時代に力を入れたこと', '自己PR', '強み', '弱み・課題と向き合い方', 'ゲーム制作で大切にしていること', 'チーム制作での役割', '将来の目標', '志望理由', '趣味・好きなゲーム'] },
+        { key: 'lead', label: 'ひとことで（任意・見出しの下に太字で出ます）', type: 'text', placeholder: '例：AIに頼らずC++を基礎から学び直した' },
+        { key: 'body', label: '本文', type: 'textarea', rows: 8 },
+      ] },
     { key: 'internships', label: 'インターンシップ', type: 'objects', addLabel: 'インターンシップを追加',
       help: '上にあるものから順に表示されます（新しいものを上に）。1件も無ければページごと表示されません。社名やプログラムの内容を公開してよいか、念のため確認してから書いてください。',
       fields: [
@@ -141,6 +149,9 @@
         { key: 'works', label: '作品のページ', type: 'group', fields: [
           { key: 'title', label: '見出し', type: 'text', default: '制作実績' },
           { key: 'plain', label: '小さい補足', type: 'text', default: '制作したゲーム・作品' } ] },
+        { key: 'about', label: '自分についてのページ', type: 'group', fields: [
+          { key: 'title', label: '見出し', type: 'text', default: '自分について' },
+          { key: 'plain', label: '小さい補足', type: 'text', default: 'ガクチカ・自己PR' } ] },
         { key: 'internship', label: 'インターンシップのページ', type: 'group', fields: [
           { key: 'title', label: '見出し', type: 'text', default: 'インターンシップ' },
           { key: 'plain', label: '小さい補足', type: 'text', default: '参加した就業体験' } ] },
