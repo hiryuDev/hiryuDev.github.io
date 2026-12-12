@@ -83,7 +83,6 @@
       { key: 'name', label: '名前', type: 'text' },
       { key: 'nameEn', label: '名前（英字）', type: 'text' },
       { key: 'role', label: '志望職種', type: 'text' },
-      { key: 'catchphrase', label: 'キャッチコピー（トップに表示）', type: 'text' },
       { key: 'school', label: '所属', type: 'text' },
       { key: 'graduation', label: '卒業', type: 'text' },
       { key: 'portrait', label: '肖像画像（アイコンや自作イラストなど）', type: 'image', dir: () => 'images/profile', placeholder: 'images/profile/画像.jpg',
@@ -138,9 +137,8 @@
         { key: 'hint', label: '表紙の下の案内', type: 'text', default: '表紙をクリックしてポートフォリオを見る' },
       ] },
       { key: 'intro', label: 'トップ（序のページ）', type: 'group', fields: [
-        { key: 'latin', label: '名前の上の英字', type: 'text', default: 'Game Programmer Portfolio' },
         { key: 'lead', label: '名前の下の紹介文（任意）', type: 'textarea', rows: 3, default: 'ゲーム開発を通じて、アイデアを形にすることを目指しています。これまでの制作実績や使用技術、開発への取り組みを紹介します。',
-          help: 'キャッチコピーと所属の下に出ます。空なら出ません。名前・志望・キャッチコピー・所属は「プロフィール」で編集します。' },
+          help: 'キャッチコピーと所属の下に出ます。空なら出ません。名前・志望・所属は「プロフィール」で編集します。' },
       ] },
       { key: 'chapters', label: '各ページの見出し（航海図の島の名前も同じものを使います）', type: 'group', fields: [
         { key: 'profile', label: 'プロフィールのページ', type: 'group', fields: [
