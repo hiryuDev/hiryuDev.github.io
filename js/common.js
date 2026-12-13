@@ -134,6 +134,28 @@
       icon('i-play', 'play-button__icon'), h('span', { text: where }));
   }
 
+  /* ---------- サムネイル：画像・GIF・動画（mp4 / webm） ---------- */
+  const isVideo = (src) => /\.(mp4|webm)(\?|#|$)/i.test(src || '');
+
+  // 動画のサムネは、画面に見えている間だけ再生する（重さ対策）
+  const videoIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting && !reducedMotion()) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    });
+  }, { rootMargin: '100px' }) : null;
+
+  /** サムネイル用の要素を作る。動画なら音なし・ループ・自動再生（動きを減らす設定では止めたまま） */
+  function thumbMedia(src, alt) {
+    if (isVideo(src)) {
+      const v = h('video', { src, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-label': alt || null });
+      v.muted = true; // 自動再生には muted の指定が必要
+      if (videoIO) videoIO.observe(v);
+      return v;
+    }
+    return h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' });
+  }
+
   /** 作品の状態（完成・プロトタイプなど）をスタンプとして作る */
   function stageStamp(w) {
     const v = w && typeof w.stage === 'string' ? w.stage.trim() : '';
@@ -145,5 +167,5 @@
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  window.Log = { h, icon, loadData, publishedWorks, safeUrl, isExternal, youtubeId, pick, bindText, tagList, reducedMotion, revealText, aiInfo, stageStamp, PLATFORMS, platformsOf, platformTags, playButton };
+  window.Log = { h, icon, loadData, publishedWorks, safeUrl, isExternal, youtubeId, pick, bindText, tagList, reducedMotion, revealText, aiInfo, stageStamp, PLATFORMS, platformsOf, platformTags, playButton, isVideo, thumbMedia };
 })();

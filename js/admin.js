@@ -36,8 +36,8 @@
       help: '当てはまるものに全部チェック。作品一覧の上のタブで切り替えられるようになります。' },
     { key: 'playUrl', label: '遊べるURL（unityroom など）', type: 'url', placeholder: 'https://unityroom.com/games/…',
       help: '入れると一覧と作品ページに「unityroomで遊ぶ」ボタンが出ます。' },
-    { key: 'thumbnail', label: 'サムネイル画像', type: 'image', dir: (ctx) => `images/works/${ctx.id || 'misc'}`,
-      help: '16:9 の画像がきれいに収まります。jpg / png / webp 推奨、1MB程度まで。' },
+    { key: 'thumbnail', label: 'サムネイル（画像・GIF・動画）', type: 'image', allowVideo: true, dir: (ctx) => `images/works/${ctx.id || 'misc'}`,
+      help: '16:9 がきれいに収まります。静止画は jpg / png / webp（1MB程度まで）。動くサムネはGIFも使えますが、同じ内容ならMP4（音なし・数秒）の方がずっと軽く、おすすめです。動画は画面に見えている間だけ再生されます。' },
     { key: 'summary', label: '一言紹介（一覧に表示）', type: 'textarea', rows: 2 },
     { key: 'period', label: '制作期間', type: 'text', placeholder: '2026.04 〜 2026.07（約3か月）' },
     { key: 'team', label: '制作体制', type: 'text', placeholder: '個人制作 / 4人チーム（プログラマー2・デザイナー2）' },
@@ -621,12 +621,24 @@
     const input = h('input', { id, type: 'text', placeholder: def.placeholder || 'images/works/作品ID/画像.jpg' });
     input.value = value || '';
     const preview = h('img', { class: 'img-field__preview', alt: '' });
-    const file = h('input', { type: 'file', accept: 'image/*', class: 'visually-hidden', id: `${id}-file` });
-    const pickBtn = h('label', { class: 'btn btn--small', for: `${id}-file`, text: '画像を選んでアップロード' });
+    const previewVideo = h('video', { class: 'img-field__preview', muted: true, loop: true, autoplay: true, playsinline: true });
+    previewVideo.muted = true;
+    previewVideo.hidden = true;
+    const allowVideo = !!def.allowVideo;
+    const file = h('input', { type: 'file', accept: allowVideo ? 'image/*,video/mp4,video/webm' : 'image/*', class: 'visually-hidden', id: `${id}-file` });
+    const pickBtn = h('label', { class: 'btn btn--small', for: `${id}-file`, text: allowVideo ? '画像・GIF・動画を選んでアップロード' : '画像を選んでアップロード' });
     const note = h('span', { class: 'img-field__note', role: 'status' });
 
-    function showPreview(src) {
-      if (!src) { preview.hidden = true; return; }
+    function showPreview(src, isVid) {
+      const vid = isVid ?? /\.(mp4|webm)(\?|#|$)/i.test(src || '');
+      if (!src) { preview.hidden = true; previewVideo.hidden = true; return; }
+      if (vid) {
+        preview.hidden = true; previewVideo.hidden = false;
+        previewVideo.onerror = () => { previewVideo.onerror = null; if (!/^(https?:|blob:)/.test(src)) previewVideo.src = rawUrl(src); };
+        previewVideo.src = src;
+        return;
+      }
+      previewVideo.hidden = true;
       preview.hidden = false;
       preview.onerror = () => { preview.onerror = null; if (!/^(https?:|blob:)/.test(src)) preview.src = rawUrl(src); else preview.hidden = true; };
       preview.src = src;
@@ -641,7 +653,13 @@
       if (!state.conn) { note.textContent = '接続していないのでアップロードできません。画像を手動で images フォルダに置き、パスを入力してください。'; return; }
       const dir = def.dir ? def.dir(ctx) : 'images';
       if (dir.endsWith('/misc') && !ctx.id) { note.textContent = '先に作品IDを入力してください（画像の保存先に使います）。'; return; }
-      if (f.size > 5 * 1024 * 1024) { note.textContent = `${(f.size / 1048576).toFixed(1)}MB あります。5MB以下に縮小してからアップロードしてください。`; return; }
+      // 動くもの（GIF・動画）は上限を広げる。それ以外の画像は 5MB まで
+      const moving = /^video\//.test(f.type) || f.type === 'image/gif';
+      const limit = moving ? 20 : 5;
+      if (f.size > limit * 1024 * 1024) {
+        note.textContent = `${(f.size / 1048576).toFixed(1)}MB あります。${limit}MB以下にしてからアップロードしてください。${f.type === 'image/gif' ? 'GIFはMP4に変換すると数分の1の大きさになります。' : ''}`;
+        return;
+      }
       const ext = (f.name.match(/\.[a-z0-9]+$/i) || ['.png'])[0].toLowerCase();
       // GitHub Pages は「_」で始まるファイルを配信しないことがあるので、英数字とハイフンだけにする
       let base = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -652,15 +670,16 @@
       try {
         await putFile(path, await fileToBase64(f), `画像を追加: ${path}`);
         input.value = path;
-        showPreview(URL.createObjectURL(f));
-        note.textContent = 'アップロードしました。「保存して公開」まで進めると作品に反映されます。';
+        showPreview(URL.createObjectURL(f), /^video\//.test(f.type));
+        note.textContent = 'アップロードしました。「保存して公開」まで進めると作品に反映されます。'
+          + (f.type === 'image/gif' && f.size > 3 * 1024 * 1024 ? '（GIFが大きめなので、表示が重くなる場合はMP4への変換がおすすめです）' : '');
       } catch (err) {
         note.textContent = err.message;
       }
       pickBtn.classList.remove('is-busy');
     });
 
-    const control = h('div', { class: 'img-field' }, preview, h('div', { class: 'img-field__row' }, input, pickBtn, file), note);
+    const control = h('div', { class: 'img-field' }, preview, previewVideo, h('div', { class: 'img-field__row' }, input, pickBtn, file), note);
     return { el: wrap(def, id, control), get: () => input.value.trim(), input };
   }
 

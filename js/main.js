@@ -3,7 +3,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  const { h, icon, loadData, publishedWorks, safeUrl, isExternal, bindText, reducedMotion, revealText, aiInfo, stageStamp, PLATFORMS, platformsOf, platformTags, playButton } = window.Log;
+  const { h, icon, loadData, publishedWorks, safeUrl, isExternal, bindText, reducedMotion, revealText, aiInfo, stageStamp, PLATFORMS, platformsOf, platformTags, playButton, thumbMedia } = window.Log;
 
   const $ = (id) => document.getElementById(id);
   const OPENED_KEY = 'captains-log-opened';
@@ -197,7 +197,7 @@
     works.forEach((w) => {
       const thumb = safeUrl(w.thumbnail);
       const plate = h('a', { class: 'entry__plate', href: workUrl(w), tabindex: '-1', 'aria-hidden': 'true' },
-        thumb ? h('img', { src: thumb, alt: '', loading: 'lazy', decoding: 'async' })
+        thumb ? thumbMedia(thumb, '')
               : h('span', { class: 'noimg' }, icon('i-skull')));
 
       const meta = [

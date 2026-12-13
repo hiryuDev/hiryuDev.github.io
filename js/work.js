@@ -4,7 +4,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  const { h, icon, loadData, publishedWorks, safeUrl, isExternal, youtubeId, bindText, tagList, revealText, aiInfo, stageStamp, platformsOf, platformTags, playButton } = window.Log;
+  const { h, icon, loadData, publishedWorks, safeUrl, isExternal, youtubeId, bindText, tagList, revealText, aiInfo, stageStamp, platformsOf, platformTags, playButton, isVideo, thumbMedia } = window.Log;
   const $ = (id) => document.getElementById(id);
 
   const params = new URLSearchParams(location.search);
@@ -174,10 +174,11 @@
     }
     const v = safeUrl(w.video);
     if (v && /\.(mp4|webm)(\?|$)/i.test(v)) {
-      return h('div', { class: 'video' }, h('video', { src: v, controls: true, preload: 'metadata', poster: safeUrl(w.thumbnail) || null }));
+      const poster = safeUrl(w.thumbnail);
+      return h('div', { class: 'video' }, h('video', { src: v, controls: true, preload: 'metadata', poster: poster && !isVideo(poster) ? poster : null }));
     }
     const thumb = safeUrl(w.thumbnail);
-    if (thumb) return h('div', { class: 'video' }, h('img', { src: thumb, alt: `${w.title || ''} のメイン画像`, style: 'object-fit:cover' }));
+    if (thumb) { const m = thumbMedia(thumb, `${w.title || ''} のメイン画像`); m.style.objectFit = 'cover'; return h('div', { class: 'video' }, m); }
     return null;
   }
 

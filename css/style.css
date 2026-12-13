@@ -487,7 +487,7 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
   background: linear-gradient(135deg, #f0d68b, #a77d2f 30%, #f3dc94 50%, #8a6524 75%, #d9b45a);
   box-shadow: inset 0 0 0 1px rgba(60, 35, 5, .6);
 }
-.entry__plate img, .entry__plate .noimg {
+.entry__plate img, .entry__plate video, .entry__plate .noimg {
   width: 100%; height: 100%; object-fit: cover;
   box-shadow: inset 0 0 0 2px rgba(60, 35, 5, .8);
   background: var(--leather), radial-gradient(ellipse at 50% 40%, #6d1120, #2a050a);
@@ -682,6 +682,11 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
 .seal-button__label { display: flex; flex-direction: column; font-size: 18px; font-weight: 600; letter-spacing: .02em; line-height: 1.4; }
 .seal-button__label small { font-size: 13px; font-weight: 400; letter-spacing: .02em; opacity: .85; }
 .seal-button:hover .seal-button__seal { transform: rotate(-12deg) scale(1.08); }
+/* メールアドレスが長くても枠からはみ出さないように */
+.seal-button { max-width: 100%; }
+.seal-button__seal { flex-shrink: 0; }
+.seal-button__label { min-width: 0; }
+.seal-button__label small { overflow-wrap: anywhere; }
 .seal-button:hover { background: var(--leather), linear-gradient(180deg, #a51b2e, #6c0f1b); }
 
 .harbors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
@@ -834,6 +839,12 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
   .profile { grid-template-columns: 1fr; }
   .tab { padding: 6px 12px 5px; font-size: 14px; }
   .intern__rows > div { grid-template-columns: 1fr; gap: 0; }
+  .letter { justify-items: stretch; }
+  .seal-button { display: flex; width: 100%; gap: 12px; padding: 12px 14px 12px 12px; }
+  .seal-button__seal { width: 42px; height: 42px; }
+  .seal-button__label { font-size: 16px; }
+  .seal-button__label small { font-size: 12.5px; }
+  .harbors { gap: 8px 20px; }
   .chart__isles .isle { left: auto !important; top: auto !important; }
   .chart--rose-top .chart__rose { top: auto; bottom: 12px; }
   .portrait { max-width: 220px; margin: 0 auto; }
