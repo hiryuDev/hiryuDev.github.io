@@ -719,6 +719,11 @@ h1, h2, h3, .intro__catch, .intro__lead, .intro__school, .empty__title, .empty__
   background: linear-gradient(135deg, #f0d68b, #a77d2f 30%, #f3dc94 50%, #8a6524 75%, #d9b45a);
 }
 .video > * { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.video > img, .video > video { object-fit: cover; }
+/* 16:9 でないサムネ（正方形のGIFなど）は、枠の形を合わせて全体を見せる */
+.video--fit { margin: 0 auto; }
+.video--fit > img, .video--fit > video { object-fit: contain; }
+.entry__plate .is-fit { object-fit: contain; }
 .video__poster { position: relative; padding: 0; cursor: pointer; overflow: hidden; }
 .video__poster img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .2s; }
 .video__poster:hover img { opacity: 1; }

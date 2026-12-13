@@ -178,7 +178,7 @@
       return h('div', { class: 'video' }, h('video', { src: v, controls: true, preload: 'metadata', poster: poster && !isVideo(poster) ? poster : null }));
     }
     const thumb = safeUrl(w.thumbnail);
-    if (thumb) { const m = thumbMedia(thumb, `${w.title || ''} のメイン画像`); m.style.objectFit = 'cover'; return h('div', { class: 'video' }, m); }
+    if (thumb) return h('div', { class: 'video' }, thumbMedia(thumb, `${w.title || ''} のメイン画像`));
     return null;
   }
 

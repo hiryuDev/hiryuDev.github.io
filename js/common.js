@@ -145,15 +145,33 @@
     });
   }, { rootMargin: '100px' }) : null;
 
+  /**
+   * 16:9 でない画像・GIF・動画（正方形のGIFなど）は、切り取らずに全体を見せる。
+   * 作品ページの大きな枠は、元の縦横比に合わせて枠の形を変え、元の2倍より大きくは引き伸ばさない。
+   */
+  function fitToRatio(el, w, h) {
+    if (!w || !h || Math.abs(w / h - 16 / 9) < 0.06) return;
+    el.classList.add('is-fit');
+    const box = el.closest('.video');
+    if (box) {
+      box.classList.add('video--fit');
+      box.style.aspectRatio = `${w} / ${h}`;
+      box.style.maxWidth = `${w * 2 + 20}px`;
+    }
+  }
+
   /** サムネイル用の要素を作る。動画なら音なし・ループ・自動再生（動きを減らす設定では止めたまま） */
   function thumbMedia(src, alt) {
     if (isVideo(src)) {
       const v = h('video', { src, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-label': alt || null });
       v.muted = true; // 自動再生には muted の指定が必要
+      v.addEventListener('loadedmetadata', () => fitToRatio(v, v.videoWidth, v.videoHeight));
       if (videoIO) videoIO.observe(v);
       return v;
     }
-    return h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' });
+    const img = h('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' });
+    img.addEventListener('load', () => fitToRatio(img, img.naturalWidth, img.naturalHeight));
+    return img;
   }
 
   /** 作品の状態（完成・プロトタイプなど）をスタンプとして作る */
