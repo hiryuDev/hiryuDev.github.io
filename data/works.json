@@ -228,7 +228,7 @@
   },
   {
     "published": true,
-    "id": "daruma",
+    "id": "daruma-otoshi",
     "featured": false,
     "title": "1週間ゲームUnity",
     "subtitle": "",
@@ -237,7 +237,7 @@
     "platforms": [
       "unityroom"
     ],
-    "playUrl": "",
+    "playUrl": "https://unityroom.com/games/daruma_otoshi",
     "thumbnail": "images/works/test/daruma-mxlyv85e.gif",
     "summary": "",
     "period": "2026.12～2026.12 (1週間)",
