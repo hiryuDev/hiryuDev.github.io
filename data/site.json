@@ -5,12 +5,13 @@
     "role": "ゲームプログラマー志望",
     "school": "HAL東京 ゲーム4年制学科 ゲーム制作コース",
     "graduation": "2028年3月 卒業見込み",
-    "portrait": "images/profile/_-mwoduu8l.jpg",
+    "portrait": "images/profile/profile-photo-mxlz2gpk.jpg",
     "catchphrase": "ここにキャッチコピーを書きます",
     "bio": "自己紹介ないよ\nおれはマルチプラットフォームに対応したゲームを開発する",
     "likes": [
       "ガンプラ",
-      "ゲーム制作"
+      "ゲーム制作",
+      "宝鐘マリン"
     ]
   },
   "skills": [
@@ -111,13 +112,21 @@
       "internship": {
         "title": "インターンシップ",
         "plain": "参加した就業体験"
+      },
+      "about": {
+        "title": "自分について",
+        "plain": "ガクチカ・自己PR"
       }
     },
     "worksEmpty": {
       "title": "現在、掲載できる作品はありません",
       "text": "現在、制作実績を整理しています。公開可能な作品から順次追加していく予定です。"
     },
-    "footer": "ご覧いただきありがとうございました。"
+    "footer": "ご覧いただきありがとうございました。",
+    "minorWorks": {
+      "title": "その他の作品",
+      "note": "AIを主体に短期間で作った作品などです。"
+    }
   },
   "internships": [
     {
@@ -150,5 +159,6 @@
       "learned": "",
       "url": ""
     }
-  ]
+  ],
+  "about": []
 }
