@@ -237,5 +237,43 @@
     "screenshots": [],
     "links": [],
     "minor": false
+  },
+  {
+    "published": true,
+    "id": "coredive",
+    "featured": false,
+    "minor": false,
+    "title": "CoreDive",
+    "subtitle": "",
+    "genre": "",
+    "stage": "プロトタイプ",
+    "platforms": [
+      "unityroom"
+    ],
+    "playUrl": "https://unityroom.com/games/coredive",
+    "thumbnail": "",
+    "summary": "",
+    "period": "2026.12 ～ 2026.12(1Day)",
+    "team": "個人製作",
+    "role": "",
+    "platform": "UnityRoom",
+    "languages": [],
+    "tech": [],
+    "tools": [],
+    "ai": {
+      "none": false,
+      "uses": []
+    },
+    "description": "",
+    "responsibilities": [],
+    "highlights": [],
+    "challenges": [],
+    "outlook": {
+      "next": "",
+      "carry": ""
+    },
+    "video": "",
+    "screenshots": [],
+    "links": []
   }
 ]
