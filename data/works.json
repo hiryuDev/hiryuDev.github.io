@@ -189,56 +189,6 @@
     "minor": true
   },
   {
-    "published": false,
-    "id": "daruma",
-    "featured": false,
-    "title": "1週間ゲームUnity",
-    "subtitle": "",
-    "genre": "",
-    "stage": "ゲームジャム作品",
-    "platforms": [
-      "unityroom"
-    ],
-    "playUrl": "",
-    "thumbnail": "images/works/test/daruma-mxlyv85e.gif",
-    "summary": "",
-    "period": "2026.12～2026.12 (1週間)",
-    "team": "チーム制作(プログラマ2 , プランナー1)",
-    "role": "",
-    "platform": "Unity",
-    "languages": [
-      "UnityC#"
-    ],
-    "tech": [
-      "Unity"
-    ],
-    "tools": [
-      "Visual Studio",
-      "Git"
-    ],
-    "ai": {
-      "none": false,
-      "uses": []
-    },
-    "description": "",
-    "responsibilities": [
-      "タイトル画面の演出の作成",
-      "サウンドマネージャーの作成",
-      "アイテムシステムの作成",
-      "CPUの作成"
-    ],
-    "highlights": [],
-    "challenges": [],
-    "outlook": {
-      "next": "",
-      "carry": ""
-    },
-    "video": "",
-    "screenshots": [],
-    "links": [],
-    "minor": false
-  },
-  {
     "published": true,
     "id": "coredive",
     "featured": false,
@@ -275,5 +225,55 @@
     "video": "",
     "screenshots": [],
     "links": []
+  },
+  {
+    "published": true,
+    "id": "daruma",
+    "featured": false,
+    "title": "1週間ゲームUnity",
+    "subtitle": "",
+    "genre": "",
+    "stage": "ゲームジャム作品",
+    "platforms": [
+      "unityroom"
+    ],
+    "playUrl": "",
+    "thumbnail": "images/works/test/daruma-mxlyv85e.gif",
+    "summary": "",
+    "period": "2026.12～2026.12 (1週間)",
+    "team": "チーム制作(プログラマ2 , プランナー1)",
+    "role": "プログラマー",
+    "platform": "Unity",
+    "languages": [
+      "UnityC#"
+    ],
+    "tech": [
+      "Unity"
+    ],
+    "tools": [
+      "Visual Studio",
+      "Git"
+    ],
+    "ai": {
+      "none": false,
+      "uses": []
+    },
+    "description": "",
+    "responsibilities": [
+      "タイトル画面の演出の作成",
+      "サウンドマネージャーの作成",
+      "アイテムシステムの作成",
+      "CPUの作成"
+    ],
+    "highlights": [],
+    "challenges": [],
+    "outlook": {
+      "next": "",
+      "carry": ""
+    },
+    "video": "",
+    "screenshots": [],
+    "links": [],
+    "minor": false
   }
 ]
