@@ -200,7 +200,7 @@
       "unityroom"
     ],
     "playUrl": "",
-    "thumbnail": "",
+    "thumbnail": "images/works/test/daruma-mxlyv85e.gif",
     "summary": "",
     "period": "2026.12～2026.12 (1週間)",
     "team": "チーム制作(プログラマ2 , プランナー1)",
@@ -221,7 +221,12 @@
       "uses": []
     },
     "description": "",
-    "responsibilities": [],
+    "responsibilities": [
+      "タイトル画面の演出の作成",
+      "サウンドマネージャーの作成",
+      "アイテムシステムの作成",
+      "CPUの作成"
+    ],
     "highlights": [],
     "challenges": [],
     "outlook": {
@@ -230,6 +235,7 @@
     },
     "video": "",
     "screenshots": [],
-    "links": []
+    "links": [],
+    "minor": false
   }
 ]
