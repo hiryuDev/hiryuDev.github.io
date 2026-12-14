@@ -314,7 +314,12 @@
         "body": ""
       }
     ],
-    "challenges": [],
+    "challenges": [
+      {
+        "problem": "DirectXで、モデルの読み込みに20秒以上かかっていた",
+        "solution": ""
+      }
+    ],
     "outlook": {
       "next": "技術的目標\nロードは5秒以内\n60fpsの保持",
       "carry": ""
