@@ -303,7 +303,9 @@
       "DirectX11",
       "ImGui"
     ],
-    "tools": [],
+    "tools": [
+      "Visual Studio"
+    ],
     "ai": {
       "none": false,
       "uses": []
