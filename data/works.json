@@ -294,9 +294,15 @@
     "period": "2026.11 ～",
     "team": "個人製作",
     "role": "",
-    "platform": "",
-    "languages": [],
-    "tech": [],
+    "platform": "Windows / PC",
+    "languages": [
+      "C++",
+      "HSLS"
+    ],
+    "tech": [
+      "DirectX11",
+      "ImGui"
+    ],
     "tools": [],
     "ai": {
       "none": false,
