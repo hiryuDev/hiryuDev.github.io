@@ -239,6 +239,12 @@ admin.html の「プロフィール・スキル・連絡先」から編集でき
         コインの数は習熟度の目安です（5段階）。
       </p>
       <div class="armory" id="skillList"></div>
+
+      <!-- 資格・検定（1件も無ければ非表示） -->
+      <div class="certs" id="certsWrap" hidden>
+        <h3 class="certs__title" data-bind="texts.certs.title">資格・検定</h3>
+        <ul class="certs__list" id="certList"></ul>
+      </div>
       <div class="sheet__folio" aria-hidden="true"></div>
     </section>
 

@@ -152,6 +152,7 @@
       layoutChart();
       numberPages();
       renderSkills(site.skills || []);
+      renderCerts(site.certifications || []);
       renderContact(site.contact || {}, site.links || []);
       fitCover();
       revealText();
@@ -385,6 +386,16 @@
       if (no) no.textContent = `${i + 1} / ${sheets.length}`;
       if (folio) folio.textContent = String(i + 1);
     });
+  }
+
+  /* ---------- 資格・検定 ---------- */
+  function renderCerts(items) {
+    const list = items.filter((it) => it && it.name);
+    $('certsWrap').hidden = !list.length;
+    $('certList').replaceChildren(...list.map((it) => h('li', { class: 'cert' },
+      h('span', { class: 'cert__date', text: it.date || '' }),
+      h('span', { class: 'cert__name', text: it.name }),
+      it.note ? h('span', { class: 'cert__note', text: it.note }) : null)));
   }
 
   function renderSkills(groups) {

@@ -110,6 +110,15 @@
         { key: 'learned', label: '学んだこと・気づき', type: 'textarea', rows: 3, placeholder: '例：レビューで指摘を受けて、読みやすいコードの書き方を意識するようになった' },
         { key: 'url', label: '関連リンク（任意）', type: 'url', placeholder: 'https://' },
       ] },
+    { key: 'certifications', label: '資格・検定', type: 'objects', addLabel: '資格を追加',
+      help: '「技術・スキル」のページの下に表示されます。上から順に並ぶので、新しいもの（または重要なもの）を上に。1件も無ければ表示されません。',
+      fields: [
+        { key: 'name', label: '資格名', type: 'text', placeholder: '基本情報技術者試験',
+          options: ['基本情報技術者試験', '応用情報技術者試験', 'ITパスポート試験', 'CGエンジニア検定 ベーシック', 'CGエンジニア検定 エキスパート',
+            'CGクリエイター検定 ベーシック', 'C言語プログラミング能力認定試験', '情報検定（J検）', 'Unity認定 ユーザー プログラマー', 'TOEIC Listening & Reading', '普通自動車第一種運転免許'] },
+        { key: 'date', label: '取得年月', type: 'text', placeholder: '2026年4月' },
+        { key: 'note', label: '補足（任意）', type: 'text', placeholder: '例：スコア 650点 ／ 2級 ／ 科目A免除' },
+      ] },
     { key: 'skills', label: 'スキル', type: 'objects', addLabel: '分類を追加', help: '習熟度を「表示しない」にすると金貨が出ません。',
       fields: [
         { key: 'category', label: '分類名', type: 'text', placeholder: '言語 / ライブラリ・エンジン / ツール' },
@@ -159,6 +168,9 @@
         { key: 'contact', label: '連絡先のページ', type: 'group', fields: [
           { key: 'title', label: '見出し', type: 'text', default: 'お問い合わせ' },
           { key: 'plain', label: '小さい補足', type: 'text', default: 'ご連絡はこちら' } ] },
+      ] },
+      { key: 'certs', label: '資格・検定の見出し', type: 'group', fields: [
+        { key: 'title', label: '見出し', type: 'text', default: '資格・検定' },
       ] },
       { key: 'minorWorks', label: '「その他の作品」（小さく表示する作品のまとめ）', type: 'group', fields: [
         { key: 'title', label: '見出し', type: 'text', default: 'その他の作品' },
