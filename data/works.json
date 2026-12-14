@@ -275,5 +275,52 @@
     "screenshots": [],
     "links": [],
     "minor": false
+  },
+  {
+    "published": true,
+    "id": "blade-of-the-orchestra",
+    "featured": true,
+    "minor": false,
+    "title": "Blade of the Orchestra",
+    "subtitle": "",
+    "genre": "3Dアクションタワーディフェンス",
+    "stage": "開発中",
+    "platforms": [
+      "directx"
+    ],
+    "playUrl": "",
+    "thumbnail": "",
+    "summary": "",
+    "period": "",
+    "team": "",
+    "role": "",
+    "platform": "",
+    "languages": [],
+    "tech": [],
+    "tools": [],
+    "ai": {
+      "none": false,
+      "uses": []
+    },
+    "description": "",
+    "responsibilities": [],
+    "highlights": [
+      {
+        "title": "移植を見据えた描画層の分離 ― Renderer を機種ごとに差し替える",
+        "body": ""
+      },
+      {
+        "title": "1人でも2人でも同じコードで動く通信設計（Photon・実装予定）",
+        "body": ""
+      }
+    ],
+    "challenges": [],
+    "outlook": {
+      "next": "",
+      "carry": ""
+    },
+    "video": "",
+    "screenshots": [],
+    "links": []
   }
 ]
